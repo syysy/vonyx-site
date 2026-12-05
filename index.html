@@ -3,167 +3,132 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vonyx — Calendrier Intelligent & Rappels</title>
+  <title>Vonyx — Calendrier Intelligent &amp; Rappels</title>
   <meta name="description" content="Vonyx est un calendrier moderne et intelligent pour gérer vos événements, plannings de travail, listes partagées et rappels exacts.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0A0A0C;
-      --card: #141419;
-      --card-hover: #1A1A22;
-      --primary: #8A2BE2;
-      --primary-light: #A855F7;
-      --accent: #6366F1;
-      --text: #EDEDED;
-      --text-muted: #9E9E9E;
-      --border: #222228;
-    }
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100vh;
-      justify-content: center;
-      text-align: center;
-      padding: 32px 20px;
-    }
-    .container {
-      max-width: 680px;
-      width: 100%;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 48px 36px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-    }
-    .logo-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 72px;
-      height: 72px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      box-shadow: 0 8px 24px rgba(138, 43, 226, 0.35);
-      margin-bottom: 24px;
-      font-size: 2rem;
-      font-weight: 800;
-      color: #FFF;
-    }
-    h1 {
-      font-size: 2.2rem;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      margin: 0 0 12px 0;
-      color: #FFF;
-    }
-    .tagline {
-      font-size: 1.15rem;
-      color: var(--primary-light);
-      font-weight: 600;
-      margin-bottom: 20px;
-    }
-    p {
-      color: var(--text-muted);
-      line-height: 1.65;
-      font-size: 1.05rem;
-      margin: 0 auto 32px auto;
-      max-width: 540px;
-    }
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      text-align: left;
-      margin-bottom: 36px;
-    }
-    .feature-card {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
-    }
-    .feature-card h3 {
-      margin: 0 0 6px 0;
-      font-size: 0.95rem;
-      color: #FFF;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .feature-card p {
-      margin: 0;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-    .links {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-    }
-    .links a {
-      color: var(--primary-light);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: opacity 0.2s;
-    }
-    .links a:hover {
-      text-decoration: underline;
-    }
-    .footer {
-      margin-top: 28px;
-      font-size: 0.85rem;
-      color: #666;
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="container">
-    <div class="logo-badge">V</div>
-    <h1>VONYX</h1>
-    <div class="tagline">Calendrier Intelligent & Rappels Modernes</div>
-    <p>Gérez vos événements, listes partagées, cycles de travail modulaires et rappels avec synchronisation Cloud temps réel et mode hors-ligne.</p>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">V</span>
+        <span>VONYX</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#features">Fonctionnalités</a>
+        <a href="privacy.html">Confidentialité</a>
+        <a href="delete-account.html">Suppression</a>
+      </nav>
+    </header>
 
-    <div class="features">
-      <div class="feature-card">
-        <h3>📅 Agenda & Cycles</h3>
-        <p>Vues fluide mois/semaine et cycles de travail avancés (ex: 4 ON / 2 OFF).</p>
-      </div>
-      <div class="feature-card">
-        <h3>👥 Listes Collaboratives</h3>
-        <p>Partagez vos événements avec votre famille, vos amis ou votre équipe.</p>
-      </div>
-      <div class="feature-card">
-        <h3>📱 Widget Écran d'Accueil</h3>
-        <p>Consultez vos prochains rendez-vous et le saint du jour sans ouvrir l'app.</p>
-      </div>
-      <div class="feature-card">
-        <h3>🔔 Rappels & Anniversaires</h3>
-        <p>Notifications push exactes et vœux en 1 clic par SMS ou WhatsApp.</p>
-      </div>
-    </div>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Calendrier &amp; Cycles
+          </span>
+          <h1>Votre planning, <span class="hero-accent">lisible au premier regard.</span></h1>
+          <p class="hero-lead">
+            Gérez vos événements, listes partagées, cycles de travail modulaires (4 ON / 2 OFF) et rappels exacts avec synchronisation Cloud temps réel et mode hors-ligne.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#features">Découvrir Vonyx</a>
+            <a class="btn btn-secondary" href="mailto:support@vonyx.app">Support &amp; Contact</a>
+          </div>
+        </div>
 
-    <div class="links">
-      <a href="privacy.html">Politique de Confidentialité</a>
-      <a href="delete-account.html">Suppression de compte</a>
-      <a href="mailto:support@vonyx.app">Support & Contact</a>
-    </div>
-    <div class="footer">© 2026 Vonyx. Tous droits réservés.</div>
+        <aside class="agenda-card" aria-label="Aperçu du planning Vonyx">
+          <div class="agenda-card__head">
+            <span>AGENDA · AUJOURD'HUI</span>
+            <span class="cycle-pill">CYCLE 4 ON / 2 OFF</span>
+          </div>
+          <div class="agenda-list">
+            <div class="agenda-row">
+              <span class="agenda-time">08:00</span>
+              <span class="agenda-bar agenda-bar--emerald" aria-hidden="true"></span>
+              <div>
+                <div class="agenda-title">Prise de poste · Équipe A</div>
+                <div class="agenda-meta">Cycle récurrent · Rappel 15 min</div>
+              </div>
+              <span class="agenda-tag">PRO</span>
+            </div>
+            <div class="agenda-row agenda-row--active">
+              <span class="agenda-time">12:30</span>
+              <span class="agenda-bar agenda-bar--purple" aria-hidden="true"></span>
+              <div>
+                <div class="agenda-title">Déjeuner Famille</div>
+                <div class="agenda-meta">Liste partagée · Accès restreint</div>
+              </div>
+              <span class="agenda-tag">LIVE</span>
+            </div>
+            <div class="agenda-row">
+              <span class="agenda-time">18:15</span>
+              <span class="agenda-bar agenda-bar--azure" aria-hidden="true"></span>
+              <div>
+                <div class="agenda-title">Point Visio Équipe</div>
+                <div class="agenda-meta">Lien réunion détecté · 1 tap</div>
+              </div>
+              <span class="agenda-tag">VISIO</span>
+            </div>
+            <div class="agenda-row">
+              <span class="agenda-time">JOURNÉE</span>
+              <span class="agenda-bar agenda-bar--gold" aria-hidden="true"></span>
+              <div>
+                <div class="agenda-title">Anniversaire Camille</div>
+                <div class="agenda-meta">Vœux rapides SMS / WhatsApp</div>
+              </div>
+              <span class="agenda-tag">RAPPEL</span>
+            </div>
+          </div>
+          <div class="agenda-card__foot">
+            <span>SYNC CLOUD TEMPS RÉEL</span>
+            <span>HORS-LIGNE PRÊT</span>
+          </div>
+        </aside>
+      </section>
+
+      <section id="features" aria-labelledby="features-heading">
+        <div class="section-label">
+          <span id="features-heading">Fonctionnalités clés</span>
+          <span>ANDROID · WEB</span>
+        </div>
+        <div class="bento-grid">
+          <article class="bento-cell">
+            <div class="bento-index">01 / AGENDA</div>
+            <h2>Vues Mois, Semaine &amp; Cycles</h2>
+            <p>Naviguez entre la grille mensuelle, la matrice horaire interactive et vos cycles de travail modulaires sans friction.</p>
+          </article>
+          <article class="bento-cell">
+            <div class="bento-index">02 / COLLABORATION</div>
+            <h2>Listes Partagées &amp; ACL</h2>
+            <p>Partagez vos événements avec votre famille ou votre équipe par code d'accès et gardez certains créneaux privés.</p>
+          </article>
+          <article class="bento-cell">
+            <div class="bento-index">03 / WIDGETS</div>
+            <h2>Écran d'Accueil Android</h2>
+            <p>Consultez votre grille mensuelle 4×4 ou vos prochains rendez-vous directement depuis votre écran d'accueil.</p>
+          </article>
+          <article class="bento-cell">
+            <div class="bento-index">04 / RAPPELS</div>
+            <h2>Alertes Exactes &amp; Anniversaires</h2>
+            <p>Notifications locales et push fiables, import ICS automatique et vœux d'anniversaire en 1 clic par SMS ou WhatsApp.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Vonyx. Tous droits réservés.</span>
+      <div class="footer-links">
+        <a href="privacy.html">Politique de Confidentialité</a>
+        <a href="delete-account.html">Suppression de compte</a>
+        <a href="mailto:support@vonyx.app">support@vonyx.app</a>
+      </div>
+    </footer>
   </div>
 </body>
 </html>
