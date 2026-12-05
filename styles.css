@@ -1,21 +1,53 @@
 :root {
   --bg: #F3EEE3;
   --surface: #FAF7F0;
+  --surface-hover: #FFFFFF;
   --surface-sunken: #EAE3D2;
+  --input-bg: #FFFFFF;
   --ink: #111111;
   --ink-muted: #57534E;
   --purple: #6D00FF;
+  --purple-cta: #6D00FF;
   --purple-hover: #5800CC;
   --purple-wild: #B517FF;
   --purple-wash: #EAD8FF;
   --border: #111111;
   --border-soft: rgba(17, 17, 17, 0.16);
+  --shadow-card: #111111;
+  --shadow-btn: #111111;
   --danger: #C81E1E;
+  --danger-fill: #C81E1E;
   --danger-hover: #991B1B;
   --danger-wash: #FEE2E2;
   --success: #047857;
   --success-wash: #D1FAE5;
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0A0A0C;
+  --surface: #14141A;
+  --surface-hover: #1B1B24;
+  --surface-sunken: #1B1B24;
+  --input-bg: #0F0F14;
+  --ink: #F3EEE3;
+  --ink-muted: #A8A298;
+  --purple: #B57BFF;
+  --purple-cta: #6D00FF;
+  --purple-hover: #7E22CE;
+  --purple-wild: #C084FC;
+  --purple-wash: rgba(181, 123, 255, 0.16);
+  --border: #383547;
+  --border-soft: rgba(243, 238, 227, 0.14);
+  --shadow-card: #6D00FF;
+  --shadow-btn: #000000;
+  --danger: #F87171;
+  --danger-fill: #DC2626;
+  --danger-hover: #B91C1C;
+  --danger-wash: rgba(239, 68, 68, 0.14);
+  --success: #34D399;
+  --success-wash: rgba(16, 185, 129, 0.14);
 }
 
 * {
@@ -34,6 +66,7 @@ body {
   color: var(--ink);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 a {
@@ -79,24 +112,20 @@ a:hover {
   letter-spacing: -0.02em;
 }
 
-.brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  background: var(--purple);
-  color: #FAF7F0;
+.brand-logo {
+  display: block;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
   border: 1.5px solid var(--border);
-  box-shadow: 2px 2px 0 var(--border);
-  font-weight: 800;
-  font-size: 1.05rem;
+  box-shadow: 2px 2px 0 var(--shadow-card);
+  object-fit: cover;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
   flex-wrap: wrap;
 }
 
@@ -110,6 +139,26 @@ a:hover {
 .nav-links a:hover {
   color: var(--purple);
   text-decoration: underline;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--border);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--surface-sunken);
+  border-color: var(--purple);
 }
 
 /* Tags & Buttons */
@@ -152,16 +201,16 @@ a:hover {
 }
 
 .btn-primary {
-  background: var(--purple);
+  background: var(--purple-cta);
   color: #FAF7F0;
-  box-shadow: 3px 3px 0 var(--border);
+  box-shadow: 3px 3px 0 var(--shadow-btn);
 }
 
 .btn-primary:hover {
   background: var(--purple-hover);
   color: #FAF7F0;
   transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--border);
+  box-shadow: 4px 4px 0 var(--shadow-btn);
 }
 
 .btn-secondary {
@@ -213,7 +262,7 @@ a:hover {
 .agenda-card {
   background: var(--surface);
   border: 1.5px solid var(--border);
-  box-shadow: 5px 5px 0 var(--border);
+  box-shadow: 5px 5px 0 var(--shadow-card);
 }
 
 .agenda-card__head {
@@ -298,13 +347,14 @@ a:hover {
   padding: 3px 7px;
   border: 1px solid var(--border);
   background: var(--surface);
+  color: var(--ink);
   white-space: nowrap;
 }
 
 .agenda-row--active .agenda-tag {
-  background: var(--purple);
+  background: var(--purple-cta);
   color: #FAF7F0;
-  border-color: var(--purple);
+  border-color: var(--purple-cta);
 }
 
 .agenda-card__foot {
@@ -351,7 +401,7 @@ a:hover {
 }
 
 .bento-cell:hover {
-  background: #FFFFFF;
+  background: var(--surface-hover);
   border-top-color: var(--purple-wild);
 }
 
@@ -381,7 +431,7 @@ a:hover {
 .doc-card {
   background: var(--surface);
   border: 1.5px solid var(--border);
-  box-shadow: 4px 4px 0 var(--border);
+  box-shadow: 4px 4px 0 var(--shadow-card);
   padding: 36px 34px;
 }
 
@@ -483,7 +533,7 @@ a:hover {
 .step-number {
   width: 28px;
   height: 28px;
-  background: var(--purple);
+  background: var(--purple-cta);
   color: #FAF7F0;
   border: 1px solid var(--border);
   font-family: var(--mono);
@@ -511,7 +561,7 @@ input[type="email"],
 input[type="password"] {
   width: 100%;
   padding: 12px 14px;
-  background: #FFFFFF;
+  background: var(--input-bg);
   border: 1.5px solid var(--border);
   color: var(--ink);
   font-size: 0.98rem;
@@ -544,7 +594,7 @@ input[type="password"]:focus {
   margin-top: 3px;
   width: 18px;
   height: 18px;
-  accent-color: var(--danger);
+  accent-color: var(--danger-fill);
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -560,10 +610,10 @@ input[type="password"]:focus {
 .btn-danger {
   width: 100%;
   padding: 14px 18px;
-  background: var(--danger);
+  background: var(--danger-fill);
   color: #FFFFFF;
   border: 1.5px solid var(--border);
-  box-shadow: 3px 3px 0 var(--border);
+  box-shadow: 3px 3px 0 var(--shadow-btn);
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
