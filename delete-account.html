@@ -3,340 +3,143 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Suppression de Compte & Données — Vonyx</title>
+  <title>Suppression de Compte &amp; Données — Vonyx</title>
   <meta name="description" content="Page officielle de demande de suppression de compte et de données personnelles de l'application Vonyx.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="vonyx-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0A0A0C;
-      --card: #141419;
-      --primary: #8A2BE2;
-      --primary-light: #A855F7;
-      --danger: #EF4444;
-      --danger-hover: #DC2626;
-      --text: #EDEDED;
-      --text-muted: #A0A0A0;
-      --border: #222228;
-      --input-bg: #0F0F14;
-      --success: #10B981;
-    }
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      margin: 0;
-      padding: 40px 20px;
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 44px 36px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-    }
-    .back {
-      display: inline-block;
-      margin-bottom: 20px;
-      color: var(--primary-light);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-    .back:hover {
-      text-decoration: underline;
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(239, 68, 68, 0.12);
-      color: #F87171;
-      border: 1px solid rgba(239, 68, 68, 0.25);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-    h1 {
-      color: #FFF;
-      font-size: 2rem;
-      margin-top: 0;
-      margin-bottom: 12px;
-      letter-spacing: -0.5px;
-    }
-    p {
-      color: var(--text-muted);
-      font-size: 1rem;
-      margin-top: 0;
-      margin-bottom: 16px;
-    }
-    .card-section {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      margin: 24px 0;
-    }
-    h2 {
-      color: #FFF;
-      font-size: 1.25rem;
-      margin-top: 0;
-      margin-bottom: 12px;
-    }
-    ul {
-      margin: 0;
-      padding-left: 20px;
-      color: var(--text-muted);
-    }
-    li {
-      margin-bottom: 8px;
-    }
-    .form-group {
-      margin-bottom: 20px;
-      text-align: left;
-    }
-    label {
-      display: block;
-      font-weight: 600;
-      font-size: 0.9rem;
-      margin-bottom: 8px;
-      color: #EDEDED;
-    }
-    input[type="email"],
-    input[type="password"] {
-      width: 100%;
-      padding: 14px 16px;
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      color: #FFF;
-      font-size: 1rem;
-      font-family: inherit;
-      transition: border-color 0.2s;
-    }
-    input[type="email"]:focus,
-    input[type="password"]:focus {
-      outline: none;
-      border-color: var(--primary-light);
-    }
-    .checkbox-group {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-    .checkbox-group input {
-      margin-top: 4px;
-      width: 18px;
-      height: 18px;
-      accent-color: var(--danger);
-      cursor: pointer;
-    }
-    .checkbox-group label {
-      font-weight: normal;
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      cursor: pointer;
-      line-height: 1.4;
-    }
-    .btn-danger {
-      width: 100%;
-      padding: 16px;
-      background: var(--danger);
-      color: #FFF;
-      border: none;
-      border-radius: 12px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s, opacity 0.2s;
-      font-family: inherit;
-    }
-    .btn-danger:hover:not(:disabled) {
-      background: var(--danger-hover);
-    }
-    .btn-danger:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-    .status-box {
-      display: none;
-      padding: 16px 20px;
-      border-radius: 12px;
-      margin-top: 20px;
-      font-size: 0.95rem;
-    }
-    .status-success {
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      color: #34D399;
-    }
-    .status-error {
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.3);
-      color: #F87171;
-    }
-    .app-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 12px;
-    }
-    .step-item {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: var(--input-bg);
-      padding: 12px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-    .step-number {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #FFF;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      flex-shrink: 0;
-    }
-    .footer {
-      margin-top: 40px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      font-size: 0.85rem;
-      color: #666;
-      text-align: center;
-    }
-    .footer a {
-      color: var(--text-muted);
-      text-decoration: none;
-    }
-    .footer a:hover {
-      text-decoration: underline;
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js"></script>
 </head>
 <body>
-  <div class="container">
-    <a href="index.html" class="back">← Retour à l'accueil</a>
-    <br>
-    <div class="badge">RGPD & Conformité Google Play</div>
-    <h1>Suppression de compte et de données personnelles</h1>
-    <p>Conformément au Règlement Général sur la Protection des Données (RGPD) et aux règles du Google Play Store, vous disposez d'un droit total à l'effacement de votre compte et de l'ensemble de vos données.</p>
+  <div class="page-shell page-shell--narrow">
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="vonyx-logo.png" alt="" width="40" height="40">
+        <span>Vonyx</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="index.html">Accueil</a>
+        <a href="privacy.html">Confidentialité</a>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-pressed="false">☾ Sombre</button>
+      </nav>
+    </header>
 
-    <!-- Section 1 : Ce qui est supprimé -->
-    <div class="card-section">
-      <h2>🗑️ Quelles sont les données supprimées ?</h2>
-      <p>La confirmation de la suppression entraîne la destruction définitive et irréversible de :</p>
-      <ul>
-        <li><strong>Profil & Identifiants :</strong> Votre nom, prénom, photo et adresse e-mail associés au compte.</li>
-        <li><strong>Calendrier & Événements :</strong> Tous les événements, rappels, récurrences et notes personnels créés.</li>
-        <li><strong>Listes collaboratives :</strong> Votre adhésion aux listes partagées ainsi que les listes dont vous êtes propriétaire.</li>
-        <li><strong>Notifications :</strong> Vos jetons d'appareil Firebase Cloud Messaging (FCM) permettant de recevoir des rappels.</li>
-      </ul>
-      <p style="margin-bottom: 0; margin-top: 12px; font-size: 0.9rem;"><em>Note : Aucune de ces données n'est conservée à des fins statistiques ou commerciales après la suppression.</em></p>
-    </div>
+    <main class="doc-card">
+      <a href="index.html" class="back-link">← Retour à l'accueil</a>
+      <div><span class="badge-danger">RGPD &amp; Conformité Google Play</span></div>
+      <h1>Suppression de compte et de données personnelles</h1>
+      <p>Conformément au Règlement Général sur la Protection des Données (RGPD) et aux règles du Google Play Store, vous disposez d'un droit total à l'effacement de votre compte et de l'ensemble de vos données.</p>
 
-    <!-- Section 2 : Suppression directe dans l'app -->
-    <div class="card-section">
-      <h2>📱 Méthode 1 : Directement depuis l'application mobile Vonyx</h2>
-      <p>Si vous avez accès à votre téléphone, la suppression est instantanée depuis l'application :</p>
-      <div class="app-steps">
-        <div class="step-item">
-          <div class="step-number">1</div>
-          <div>Ouvrez l'application <strong>Vonyx</strong> sur votre téléphone.</div>
+      <section class="doc-section">
+        <h2>Quelles sont les données supprimées ?</h2>
+        <p>La confirmation de la suppression entraîne la destruction définitive et irréversible de :</p>
+        <ul>
+          <li><strong>Profil &amp; Identifiants :</strong> Votre nom, prénom, photo et adresse e-mail associés au compte.</li>
+          <li><strong>Calendrier &amp; Événements :</strong> Tous les événements, rappels, récurrences et notes personnels créés.</li>
+          <li><strong>Listes collaboratives :</strong> Votre adhésion aux listes partagées ainsi que les listes dont vous êtes propriétaire.</li>
+          <li><strong>Notifications :</strong> Vos jetons d'appareil Firebase Cloud Messaging (FCM) permettant de recevoir des rappels.</li>
+        </ul>
+        <p style="margin-bottom: 0; font-size: 0.9rem;"><em>Note : Aucune de ces données n'est conservée à des fins statistiques ou commerciales après la suppression.</em></p>
+      </section>
+
+      <section class="doc-section">
+        <h2>Méthode 1 : Directement depuis l'application mobile Vonyx</h2>
+        <p>Si vous avez accès à votre téléphone, la suppression est instantanée depuis l'application :</p>
+        <div class="app-steps">
+          <div class="step-item">
+            <div class="step-number">1</div>
+            <div>Ouvrez l'application <strong>Vonyx</strong> sur votre téléphone.</div>
+          </div>
+          <div class="step-item">
+            <div class="step-number">2</div>
+            <div>Accédez à l'onglet <strong>Préférences</strong> (icône engrenage).</div>
+          </div>
+          <div class="step-item">
+            <div class="step-number">3</div>
+            <div>Faites défiler jusqu'à la section rouge <strong>Zone de danger</strong> et touchez <strong>Supprimer mon compte</strong>.</div>
+          </div>
+          <div class="step-item">
+            <div class="step-number">4</div>
+            <div>Confirmez l'opération dans la boîte de dialogue. Votre session et vos données sont immédiatement purgées.</div>
+          </div>
         </div>
-        <div class="step-item">
-          <div class="step-number">2</div>
-          <div>Accédez à l'onglet <strong>Préférences</strong> (icône engrenage ⚙️).</div>
-        </div>
-        <div class="step-item">
-          <div class="step-number">3</div>
-          <div>Faites défiler jusqu'à la section rouge <strong>Zone de danger</strong> et touchez <strong>Supprimer mon compte</strong>.</div>
-        </div>
-        <div class="step-item">
-          <div class="step-number">4</div>
-          <div>Confirmez l'opération dans la boîte de dialogue. Votre session et vos données sont immédiatement purgées.</div>
-        </div>
+      </section>
+
+      <section class="doc-section">
+        <h2>Méthode 2 : Formulaire de suppression en ligne</h2>
+        <p>Si vous avez désinstallé l'application, vous pouvez demander la suppression immédiate via ce formulaire :</p>
+
+        <form id="deleteForm">
+          <div class="form-group">
+            <label for="email">Votre adresse e-mail de compte Vonyx *</label>
+            <input type="email" id="email" required placeholder="nom@exemple.com">
+          </div>
+
+          <div class="form-group">
+            <label for="password">Mot de passe (comptes créés par e-mail / mot de passe) *</label>
+            <input type="password" id="password" required placeholder="Votre mot de passe Vonyx">
+            <span class="field-hint">Pour les comptes connectés via <strong>Google Sign-In</strong>, connectez-vous simplement sur <a href="https://vonyx-app.sysyy.fr"><strong>Vonyx Web</strong></a> (Préférences &gt; Supprimer mon compte) ou écrivez à <a href="mailto:support@vonyx.app"><strong>support@vonyx.app</strong></a> pour une suppression vérifiée.</span>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="confirmCheck" required>
+            <label for="confirmCheck">Je confirme vouloir supprimer définitivement mon compte Vonyx et l'ensemble de mes données associées. Cette action est irréversible.</label>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn-danger">
+            Demander la suppression définitive
+          </button>
+
+          <div id="statusBox" class="status-box" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="doc-section" id="partial-deletion">
+        <h2>Suppression partielle de données (sans supprimer votre compte)</h2>
+        <p>Vous pouvez à tout moment demander ou effectuer la suppression d'une partie de vos données personnelles sans supprimer votre compte utilisateur Vonyx :</p>
+        <ul>
+          <li><strong>Suppression d'événements :</strong> Dans l'application, touchez un événement dans votre calendrier puis appuyez sur l'icône de suppression pour le détruire définitivement du serveur et de votre appareil.</li>
+          <li><strong>Suppression de listes partagées :</strong> Dans l'onglet "Mes Listes", vous pouvez supprimer une liste que vous possédez ou vous retirer d'une liste partagée à tout moment.</li>
+          <li><strong>Désactivation des rappels :</strong> Dans l'onglet Préférences &gt; Notifications, vous pouvez révoquer vos autorisations de rappels et purger les jetons d'appareil.</li>
+          <li><strong>Demande spécifique par e-mail :</strong> Pour toute purge sélective d'historique, écrivez à <a href="mailto:support@vonyx.app?subject=Demande%20de%20suppression%20partielle%20de%20donn%C3%A9es"><strong>support@vonyx.app</strong></a> en précisant votre e-mail et les éléments à effacer.</li>
+        </ul>
+      </section>
+
+      <section class="doc-section" style="margin-bottom: 0;">
+        <h2>Contact Support &amp; DPO</h2>
+        <p>Vous pouvez également adresser toute demande relative à vos données personnelles à notre équipe à l'adresse ci-dessous :</p>
+        <p><a href="mailto:support@vonyx.app?subject=Demande%20relative%20aux%20donn%C3%A9es%20personnelles%20Vonyx"><strong>support@vonyx.app</strong></a></p>
+        <p style="margin-bottom: 0; font-size: 0.9rem;">Délai de traitement maximal : 48 heures ouvrées.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Vonyx. Tous droits réservés.</span>
+      <div class="footer-links">
+        <a href="index.html">Accueil</a>
+        <a href="privacy.html">Politique de Confidentialité</a>
+        <a href="delete-account.html">Suppression de compte</a>
       </div>
-    </div>
-
-    <!-- Section 3 : Formulaire de demande en ligne -->
-    <div class="card-section">
-      <h2>🌐 Méthode 2 : Formulaire de suppression en ligne</h2>
-      <p>Si vous avez désinstallé l'application, vous pouvez demander la suppression immédiate via ce formulaire :</p>
-
-      <form id="deleteForm">
-        <div class="form-group">
-          <label for="email">Votre adresse e-mail de compte Vonyx *</label>
-          <input type="email" id="email" required placeholder="nom@exemple.com">
-        </div>
-
-        <div class="form-group">
-          <label for="password">Mot de passe (comptes créés par e-mail / mot de passe) *</label>
-          <input type="password" id="password" required placeholder="Votre mot de passe Vonyx">
-          <small style="color: var(--text-muted); font-size: 0.82rem; display: block; margin-top: 4px;">
-            Pour les comptes connectés via <strong>Google Sign-In</strong>, connectez-vous simplement sur <a href="https://vonyx-app.sysyy.fr" style="color: var(--primary-light); font-weight: 600;">Vonyx Web</a> (Préférences &gt; Supprimer mon compte) ou écrivez à <a href="mailto:support@vonyx.app" style="color: var(--primary-light);">support@vonyx.app</a> pour une suppression vérifiée.
-          </small>
-        </div>
-
-        <div class="checkbox-group">
-          <input type="checkbox" id="confirmCheck" required>
-          <label for="confirmCheck">Je confirme vouloir supprimer définitivement mon compte Vonyx et l'ensemble de mes données associées. Cette action est irréversible.</label>
-        </div>
-
-        <button type="submit" id="submitBtn" class="btn-danger">
-          Demander la suppression définitive
-        </button>
-
-        <div id="statusBox" class="status-box"></div>
-      </form>
-    </div>
-
-    <!-- Section : Suppression partielle de données (sans supprimer le compte) -->
-    <div class="card-section" id="partial-deletion">
-      <h2>📌 Suppression partielle de données (sans supprimer votre compte)</h2>
-      <p>Vous pouvez à tout moment demander ou effectuer la suppression d'une partie de vos données personnelles sans supprimer votre compte utilisateur Vonyx :</p>
-      <ul>
-        <li><strong>Suppression d'événements :</strong> Dans l'application, touchez un événement dans votre calendrier puis appuyez sur l'icône de suppression pour le détruire définitivement du serveur et de votre appareil.</li>
-        <li><strong>Suppression de listes partagées :</strong> Dans l'onglet "Mes Listes", vous pouvez supprimer une liste que vous possédez ou vous retirer d'une liste partagée à tout moment.</li>
-        <li><strong>Désactivation des rappels :</strong> Dans l'onglet Préférences > Notifications, vous pouvez révoquer vos autorisations de rappels et purger les jetons d'appareil.</li>
-        <li><strong>Demande spécifique par e-mail :</strong> Pour toute purge sélective d'historique, écrivez à <a href="mailto:support@vonyx.app?subject=Demande%20de%20suppression%20partielle%20de%20donn%C3%A9es" style="color: var(--primary-light); font-weight: 600; text-decoration: none;">support@vonyx.app</a> en précisant votre e-mail et les éléments à effacer.</li>
-      </ul>
-    </div>
-
-    <!-- Section 4 : Contact alternatif -->
-    <div class="card-section" style="margin-bottom: 0;">
-      <h2>✉️ Contact Support & DPO</h2>
-      <p>Vous pouvez également adresser toute demande relative à vos données personnelles à notre équipe à l'adresse ci-dessous :</p>
-      <p><a href="mailto:support@vonyx.app?subject=Demande%20relative%20aux%20donn%C3%A9es%20personnelles%20Vonyx" style="color: var(--primary-light); font-weight: 600; text-decoration: none;">support@vonyx.app</a></p>
-      <p style="margin-bottom: 0; font-size: 0.9rem;">Délai de traitement maximal : 48 heures ouvrées.</p>
-    </div>
-
-    <div class="footer">
-      <a href="index.html">Accueil</a> • 
-      <a href="privacy.html">Politique de Confidentialité</a> • 
-      <a href="delete-account.html">Suppression de compte</a><br><br>
-      © 2026 Vonyx. Tous droits réservés.
-    </div>
+    </footer>
   </div>
 
   <script>
     const form = document.getElementById('deleteForm');
     const submitBtn = document.getElementById('submitBtn');
     const statusBox = document.getElementById('statusBox');
+
+    function showStatus(isSuccess, label, message) {
+      statusBox.style.display = 'block';
+      statusBox.className = isSuccess ? 'status-box status-success' : 'status-box status-error';
+      statusBox.replaceChildren();
+      const strong = document.createElement('strong');
+      strong.textContent = label + ' ';
+      statusBox.appendChild(strong);
+      statusBox.appendChild(document.createTextNode(message));
+    }
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -361,19 +164,14 @@
 
         const data = await response.json();
 
-        statusBox.style.display = 'block';
         if (response.ok && data.success) {
-          statusBox.className = 'status-box status-success';
-          statusBox.innerHTML = '✅ <strong>Succès :</strong> ' + (data.message || 'Votre demande de suppression a été traitée avec succès.');
+          showStatus(true, 'Succès :', data.message || 'Votre demande de suppression a été traitée avec succès.');
           form.reset();
         } else {
-          statusBox.className = 'status-box status-error';
-          statusBox.innerHTML = '⚠️ <strong>Erreur :</strong> ' + (data.message || data.error || 'Impossible de traiter la demande.');
+          showStatus(false, 'Erreur :', data.message || data.error || 'Impossible de traiter la demande.');
         }
       } catch (err) {
-        statusBox.style.display = 'block';
-        statusBox.className = 'status-box status-error';
-        statusBox.innerHTML = '⚠️ <strong>Erreur réseau :</strong> Impossible de joindre le serveur. Vous pouvez également nous contacter directement à support@vonyx.app.';
+        showStatus(false, 'Erreur réseau :', 'Impossible de joindre le serveur. Vous pouvez également nous contacter directement à support@vonyx.app.');
       } finally {
         submitBtn.disabled = false;
         submitBtn.innerText = 'Demander la suppression définitive';
