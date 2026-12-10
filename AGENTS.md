@@ -1,0 +1,12 @@
+# Agent Rules — `vonyx-site` (Static Web & Legal Pages)
+
+> **Workspace Overview**: [../llms.txt](../llms.txt) | **Charter**: [../.ia/00_CORE/RULES.md](../.ia/00_CORE/RULES.md)
+
+## Scope & Build
+- Static marketing & compliance site (`index.html`, `privacy.html`, `delete-account.html`, `styles.css`, `theme.js`, `Dockerfile`).
+- Deployed via Nginx (`Dockerfile`); verify links and CSP/assets locally before pushing.
+
+## Invariants
+1. **Canonical Domains**: Reference `https://vonyx.sysyy.fr` (site), `https://vonyx-app.sysyy.fr` (web app), and `https://df-api.dzqdzq.net` (API, e.g. public deletion requests in `delete-account.html`).
+2. **Play Store Compliance**: Keep `privacy.html` and `delete-account.html` accurate with `vonyx-api` `/auth/delete-account` and `vonyx-app` Data Safety disclosures.
+3. **Visual Parity**: Keep Editorial Cream & Obsidian Void palettes aligned with `vonyx-app` tokens.
