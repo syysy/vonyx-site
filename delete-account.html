@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-page="delete">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="i18n.js"></script>
   <script src="theme.js"></script>
 </head>
 <body>
@@ -20,76 +21,81 @@
         <img class="brand-logo" src="vonyx-logo.png" alt="" width="40" height="40">
         <span>Vonyx</span>
       </a>
-      <nav class="nav-links" aria-label="Navigation principale">
-        <a href="index.html">Accueil</a>
-        <a href="privacy.html">Confidentialité</a>
+      <nav class="nav-links" aria-label="Navigation principale" data-i18n-aria-label="nav.aria">
+        <a href="index.html" data-i18n="nav.home">Accueil</a>
+        <a href="privacy.html" data-i18n="nav.privacy">Confidentialité</a>
+        <button type="button" id="langToggle" class="theme-toggle lang-toggle" aria-pressed="false" aria-label="Passer le site en anglais">
+          <span class="lang-opt is-active" data-lang-option="fr">FR</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-opt" data-lang-option="en">EN</span>
+        </button>
         <button type="button" id="themeToggle" class="theme-toggle" aria-pressed="false">☾ Sombre</button>
       </nav>
     </header>
 
     <main class="doc-card">
-      <a href="index.html" class="back-link">← Retour à l'accueil</a>
-      <div><span class="badge-danger">RGPD &amp; Conformité Google Play</span></div>
-      <h1>Suppression de compte et de données personnelles</h1>
-      <p>Conformément au Règlement Général sur la Protection des Données (RGPD) et aux règles du Google Play Store, vous disposez d'un droit total à l'effacement de votre compte et de l'ensemble de vos données.</p>
+      <a href="index.html" class="back-link" data-i18n="back.home">← Retour à l'accueil</a>
+      <div><span class="badge-danger" data-i18n="delete.badge">RGPD &amp; Conformité Google Play</span></div>
+      <h1 data-i18n="delete.title">Suppression de compte et de données personnelles</h1>
+      <p data-i18n="delete.intro">Conformément au Règlement Général sur la Protection des Données (RGPD) et aux règles du Google Play Store, vous disposez d'un droit total à l'effacement de votre compte et de l'ensemble de vos données.</p>
 
       <section class="doc-section">
-        <h2>Quelles sont les données supprimées ?</h2>
-        <p>La confirmation de la suppression entraîne la destruction définitive et irréversible de :</p>
+        <h2 data-i18n="delete.s1.title">Quelles sont les données supprimées ?</h2>
+        <p data-i18n="delete.s1.intro">La confirmation de la suppression entraîne la destruction définitive et irréversible de :</p>
         <ul>
-          <li><strong>Profil &amp; Identifiants :</strong> Votre nom, prénom, photo et adresse e-mail associés au compte.</li>
-          <li><strong>Calendrier &amp; Événements :</strong> Tous les événements, rappels, récurrences et notes personnels créés.</li>
-          <li><strong>Listes collaboratives :</strong> Votre adhésion aux listes partagées ainsi que les listes dont vous êtes propriétaire.</li>
-          <li><strong>Notifications :</strong> Vos jetons d'appareil Firebase Cloud Messaging (FCM) permettant de recevoir des rappels.</li>
+          <li data-i18n-html="delete.s1.li1Html"><strong>Profil &amp; Identifiants :</strong> Votre nom, prénom, photo et adresse e-mail associés au compte.</li>
+          <li data-i18n-html="delete.s1.li2Html"><strong>Calendrier &amp; Événements :</strong> Tous les événements, rappels, récurrences et notes personnels créés.</li>
+          <li data-i18n-html="delete.s1.li3Html"><strong>Listes collaboratives :</strong> Votre adhésion aux listes partagées ainsi que les listes dont vous êtes propriétaire.</li>
+          <li data-i18n-html="delete.s1.li4Html"><strong>Notifications :</strong> Vos jetons d'appareil Firebase Cloud Messaging (FCM) permettant de recevoir des rappels.</li>
         </ul>
-        <p style="margin-bottom: 0; font-size: 0.9rem;"><em>Note : Aucune de ces données n'est conservée à des fins statistiques ou commerciales après la suppression.</em></p>
+        <p style="margin-bottom: 0; font-size: 0.9rem;" data-i18n-html="delete.s1.noteHtml"><em>Note : Aucune de ces données n'est conservée à des fins statistiques ou commerciales après la suppression.</em></p>
       </section>
 
       <section class="doc-section">
-        <h2>Méthode 1 : Directement depuis l'application mobile Vonyx</h2>
-        <p>Si vous avez accès à votre téléphone, la suppression est instantanée depuis l'application :</p>
+        <h2 data-i18n="delete.s2.title">Méthode 1 : Directement depuis l'application mobile Vonyx</h2>
+        <p data-i18n="delete.s2.intro">Si vous avez accès à votre téléphone, la suppression est instantanée depuis l'application :</p>
         <div class="app-steps">
           <div class="step-item">
             <div class="step-number">1</div>
-            <div>Ouvrez l'application <strong>Vonyx</strong> sur votre téléphone.</div>
+            <div data-i18n-html="delete.s2.step1Html">Ouvrez l'application <strong>Vonyx</strong> sur votre téléphone.</div>
           </div>
           <div class="step-item">
             <div class="step-number">2</div>
-            <div>Accédez à l'onglet <strong>Préférences</strong> (icône engrenage).</div>
+            <div data-i18n-html="delete.s2.step2Html">Accédez à l'onglet <strong>Préférences</strong> (icône engrenage).</div>
           </div>
           <div class="step-item">
             <div class="step-number">3</div>
-            <div>Faites défiler jusqu'à la section rouge <strong>Zone de danger</strong> et touchez <strong>Supprimer mon compte</strong>.</div>
+            <div data-i18n-html="delete.s2.step3Html">Faites défiler jusqu'à la section rouge <strong>Zone de danger</strong> et touchez <strong>Supprimer mon compte</strong>.</div>
           </div>
           <div class="step-item">
             <div class="step-number">4</div>
-            <div>Confirmez l'opération dans la boîte de dialogue. Votre session et vos données sont immédiatement purgées.</div>
+            <div data-i18n-html="delete.s2.step4Html">Confirmez l'opération dans la boîte de dialogue. Votre session et vos données sont immédiatement purgées.</div>
           </div>
         </div>
       </section>
 
       <section class="doc-section">
-        <h2>Méthode 2 : Formulaire de suppression en ligne</h2>
-        <p>Si vous avez désinstallé l'application, vous pouvez demander la suppression immédiate via ce formulaire :</p>
+        <h2 data-i18n="delete.s3.title">Méthode 2 : Formulaire de suppression en ligne</h2>
+        <p data-i18n="delete.s3.intro">Si vous avez désinstallé l'application, vous pouvez demander la suppression immédiate via ce formulaire :</p>
 
         <form id="deleteForm">
           <div class="form-group">
-            <label for="email">Votre adresse e-mail de compte Vonyx *</label>
-            <input type="email" id="email" required placeholder="nom@exemple.com">
+            <label for="email" data-i18n="delete.form.emailLabel">Votre adresse e-mail de compte Vonyx *</label>
+            <input type="email" id="email" required placeholder="nom@exemple.com" data-i18n-placeholder="delete.form.emailPlaceholder">
           </div>
 
           <div class="form-group">
-            <label for="password">Mot de passe (comptes créés par e-mail / mot de passe) *</label>
-            <input type="password" id="password" required placeholder="Votre mot de passe Vonyx">
-            <span class="field-hint">Pour les comptes connectés via <strong>Google Sign-In</strong>, connectez-vous simplement sur <a href="https://vonyx-app.sysyy.fr"><strong>Vonyx Web</strong></a> (Préférences &gt; Supprimer mon compte) ou écrivez à <a href="mailto:support@vonyx.app"><strong>support@vonyx.app</strong></a> pour une suppression vérifiée.</span>
+            <label for="password" data-i18n="delete.form.passwordLabel">Mot de passe (comptes créés par e-mail / mot de passe) *</label>
+            <input type="password" id="password" required placeholder="Votre mot de passe Vonyx" data-i18n-placeholder="delete.form.passwordPlaceholder">
+            <span class="field-hint" data-i18n-html="delete.form.googleHintHtml">Pour les comptes connectés via <strong>Google Sign-In</strong>, connectez-vous simplement sur <a href="https://vonyx.sysyy.fr"><strong>Vonyx Web</strong></a> (Préférences &gt; Supprimer mon compte) ou écrivez à <a href="mailto:support@vonyx.app"><strong>support@vonyx.app</strong></a> pour une suppression vérifiée.</span>
           </div>
 
           <div class="checkbox-group">
             <input type="checkbox" id="confirmCheck" required>
-            <label for="confirmCheck">Je confirme vouloir supprimer définitivement mon compte Vonyx et l'ensemble de mes données associées. Cette action est irréversible.</label>
+            <label for="confirmCheck" data-i18n="delete.form.confirmLabel">Je confirme vouloir supprimer définitivement mon compte Vonyx et l'ensemble de mes données associées. Cette action est irréversible.</label>
           </div>
 
-          <button type="submit" id="submitBtn" class="btn-danger">
+          <button type="submit" id="submitBtn" class="btn-danger" data-i18n="delete.form.submit">
             Demander la suppression définitive
           </button>
 
@@ -98,30 +104,30 @@
       </section>
 
       <section class="doc-section" id="partial-deletion">
-        <h2>Suppression partielle de données (sans supprimer votre compte)</h2>
-        <p>Vous pouvez à tout moment demander ou effectuer la suppression d'une partie de vos données personnelles sans supprimer votre compte utilisateur Vonyx :</p>
+        <h2 data-i18n="delete.s4.title">Suppression partielle de données (sans supprimer votre compte)</h2>
+        <p data-i18n="delete.s4.intro">Vous pouvez à tout moment demander ou effectuer la suppression d'une partie de vos données personnelles sans supprimer votre compte utilisateur Vonyx :</p>
         <ul>
-          <li><strong>Suppression d'événements :</strong> Dans l'application, touchez un événement dans votre calendrier puis appuyez sur l'icône de suppression pour le détruire définitivement du serveur et de votre appareil.</li>
-          <li><strong>Suppression de listes partagées :</strong> Dans l'onglet "Mes Listes", vous pouvez supprimer une liste que vous possédez ou vous retirer d'une liste partagée à tout moment.</li>
-          <li><strong>Désactivation des rappels :</strong> Dans l'onglet Préférences &gt; Notifications, vous pouvez révoquer vos autorisations de rappels et purger les jetons d'appareil.</li>
-          <li><strong>Demande spécifique par e-mail :</strong> Pour toute purge sélective d'historique, écrivez à <a href="mailto:support@vonyx.app?subject=Demande%20de%20suppression%20partielle%20de%20donn%C3%A9es"><strong>support@vonyx.app</strong></a> en précisant votre e-mail et les éléments à effacer.</li>
+          <li data-i18n-html="delete.s4.li1Html"><strong>Suppression d'événements :</strong> Dans l'application, touchez un événement dans votre calendrier puis appuyez sur l'icône de suppression pour le détruire définitivement du serveur et de votre appareil.</li>
+          <li data-i18n-html="delete.s4.li2Html"><strong>Suppression de listes partagées :</strong> Dans l'onglet "Mes Listes", vous pouvez supprimer une liste que vous possédez ou vous retirer d'une liste partagée à tout moment.</li>
+          <li data-i18n-html="delete.s4.li3Html"><strong>Désactivation des rappels :</strong> Dans l'onglet Préférences &gt; Notifications, vous pouvez révoquer vos autorisations de rappels et purger les jetons d'appareil.</li>
+          <li data-i18n-html="delete.s4.li4Html"><strong>Demande spécifique par e-mail :</strong> Pour toute purge sélective d'historique, écrivez à <a href="mailto:support@vonyx.app?subject=Demande%20de%20suppression%20partielle%20de%20donn%C3%A9es"><strong>support@vonyx.app</strong></a> en précisant votre e-mail et les éléments à effacer.</li>
         </ul>
       </section>
 
       <section class="doc-section" style="margin-bottom: 0;">
-        <h2>Contact Support &amp; DPO</h2>
-        <p>Vous pouvez également adresser toute demande relative à vos données personnelles à notre équipe à l'adresse ci-dessous :</p>
+        <h2 data-i18n="delete.s5.title">Contact Support &amp; DPO</h2>
+        <p data-i18n="delete.s5.intro">Vous pouvez également adresser toute demande relative à vos données personnelles à notre équipe à l'adresse ci-dessous :</p>
         <p><a href="mailto:support@vonyx.app?subject=Demande%20relative%20aux%20donn%C3%A9es%20personnelles%20Vonyx"><strong>support@vonyx.app</strong></a></p>
-        <p style="margin-bottom: 0; font-size: 0.9rem;">Délai de traitement maximal : 48 heures ouvrées.</p>
+        <p style="margin-bottom: 0; font-size: 0.9rem;" data-i18n="delete.s5.delay">Délai de traitement maximal : 48 heures ouvrées.</p>
       </section>
     </main>
 
     <footer class="site-footer">
-      <span>© 2026 Vonyx. Tous droits réservés.</span>
+      <span data-i18n="footer.rights">© 2026 Vonyx. Tous droits réservés.</span>
       <div class="footer-links">
-        <a href="index.html">Accueil</a>
-        <a href="privacy.html">Politique de Confidentialité</a>
-        <a href="delete-account.html">Suppression de compte</a>
+        <a href="index.html" data-i18n="nav.home">Accueil</a>
+        <a href="privacy.html" data-i18n="footer.privacy">Politique de Confidentialité</a>
+        <a href="delete-account.html" data-i18n="footer.delete">Suppression de compte</a>
       </div>
     </footer>
   </div>
@@ -130,6 +136,10 @@
     const form = document.getElementById('deleteForm');
     const submitBtn = document.getElementById('submitBtn');
     const statusBox = document.getElementById('statusBox');
+
+    function t(key) {
+      return window.VonyxI18n ? window.VonyxI18n.t(key) : key;
+    }
 
     function showStatus(isSuccess, label, message) {
       statusBox.style.display = 'block';
@@ -147,7 +157,7 @@
       const password = document.getElementById('password').value;
 
       submitBtn.disabled = true;
-      submitBtn.innerText = 'Traitement en cours...';
+      submitBtn.textContent = t('delete.form.submitting');
       statusBox.style.display = 'none';
 
       try {
@@ -165,16 +175,16 @@
         const data = await response.json();
 
         if (response.ok && data.success) {
-          showStatus(true, 'Succès :', data.message || 'Votre demande de suppression a été traitée avec succès.');
+          showStatus(true, t('delete.status.successLabel'), data.message || t('delete.status.successDefault'));
           form.reset();
         } else {
-          showStatus(false, 'Erreur :', data.message || data.error || 'Impossible de traiter la demande.');
+          showStatus(false, t('delete.status.errorLabel'), data.message || data.error || t('delete.status.errorDefault'));
         }
       } catch (err) {
-        showStatus(false, 'Erreur réseau :', 'Impossible de joindre le serveur. Vous pouvez également nous contacter directement à support@vonyx.app.');
+        showStatus(false, t('delete.status.networkLabel'), t('delete.status.networkMessage'));
       } finally {
         submitBtn.disabled = false;
-        submitBtn.innerText = 'Demander la suppression définitive';
+        submitBtn.textContent = t('delete.form.submit');
       }
     });
   </script>

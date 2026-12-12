@@ -16,12 +16,24 @@
     var btn = document.getElementById('themeToggle');
     if (!btn) return;
     var isDark = theme === 'dark';
+    var t = window.VonyxI18n && window.VonyxI18n.t;
     btn.setAttribute('aria-pressed', String(isDark));
-    btn.setAttribute('aria-label', isDark ? 'Activer le mode clair' : 'Activer le mode sombre');
-    btn.textContent = isDark ? '☀ Clair' : '☾ Sombre';
+    btn.setAttribute(
+      'aria-label',
+      t
+        ? t(isDark ? 'theme.aria.toLight' : 'theme.aria.toDark')
+        : (isDark ? 'Activer le mode clair' : 'Activer le mode sombre')
+    );
+    btn.textContent = t
+      ? t(isDark ? 'theme.light' : 'theme.dark')
+      : (isDark ? '☀ Clair' : '☾ Sombre');
   }
 
   applyTheme(getInitialTheme());
+
+  document.addEventListener('vonyx:langchange', function () {
+    applyTheme(root.dataset.theme || getInitialTheme());
+  });
 
   document.addEventListener('DOMContentLoaded', function () {
     applyTheme(root.dataset.theme || getInitialTheme());

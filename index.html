@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-page="home">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="i18n.js"></script>
   <script src="theme.js"></script>
 </head>
 <body>
@@ -20,10 +21,15 @@
         <img class="brand-logo" src="vonyx-logo.png" alt="" width="40" height="40">
         <span>Vonyx</span>
       </a>
-      <nav class="nav-links" aria-label="Navigation principale">
-        <a href="#features">Fonctionnalités</a>
-        <a href="privacy.html">Confidentialité</a>
-        <a href="delete-account.html">Suppression</a>
+      <nav class="nav-links" aria-label="Navigation principale" data-i18n-aria-label="nav.aria">
+        <a href="#features" data-i18n="nav.features">Fonctionnalités</a>
+        <a href="privacy.html" data-i18n="nav.privacy">Confidentialité</a>
+        <a href="delete-account.html" data-i18n="nav.delete">Suppression</a>
+        <button type="button" id="langToggle" class="theme-toggle lang-toggle" aria-pressed="false" aria-label="Passer le site en anglais">
+          <span class="lang-opt is-active" data-lang-option="fr">FR</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-opt" data-lang-option="en">EN</span>
+        </button>
         <button type="button" id="themeToggle" class="theme-toggle" aria-pressed="false">☾ Sombre</button>
       </nav>
     </header>
@@ -31,13 +37,13 @@
     <main>
       <section class="hero">
         <div>
-          <h1>Votre planning, <span class="hero-accent">calé sur vos vrais rythmes.</span></h1>
-          <p class="hero-lead">
+          <h1 data-i18n-html="home.hero.titleHtml">Votre planning, <span class="hero-accent">calé sur vos vrais rythmes.</span></h1>
+          <p class="hero-lead" data-i18n="home.hero.lead">
             Un calendrier pensé pour les horaires décalés, les listes partagées et les rappels fiables — synchronisé en temps réel et utilisable hors-ligne.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://vonyx.sysyy.fr" target="_blank" rel="noopener noreferrer">
-              <span>Ouvrir Vonyx Web</span>
+              <span data-i18n="home.hero.openWeb">Ouvrir Vonyx Web</span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M7 17L17 7M7 7h10v10"/>
               </svg>
@@ -51,49 +57,49 @@
           </div>
         </div>
 
-        <aside class="agenda-card" aria-label="Aperçu interactif des cycles Vonyx">
+        <aside class="agenda-card" aria-label="Aperçu interactif des cycles Vonyx" data-i18n-aria-label="home.preview.aria">
           <div class="agenda-top">
-            <span class="agenda-date">Décembre 2026</span>
-            <div class="cycle-switcher" role="group" aria-label="Mode de cycle de travail">
+            <span class="agenda-date" data-i18n="home.preview.month">Décembre 2026</span>
+            <div class="cycle-switcher" role="group" aria-label="Mode de cycle de travail" data-i18n-aria-label="home.preview.cycleGroupAria">
               <button type="button" class="cycle-btn" data-cycle="4-2" aria-pressed="true">4 on / 2 off</button>
               <button type="button" class="cycle-btn" data-cycle="3-3" aria-pressed="false">3 on / 3 off</button>
-              <button type="button" class="cycle-btn" data-cycle="week" aria-pressed="false">Lun–Ven</button>
+              <button type="button" class="cycle-btn" data-cycle="week" aria-pressed="false" data-i18n="home.preview.cycleWeek">Lun–Ven</button>
             </div>
           </div>
 
-          <div class="week-strip" id="weekStrip" aria-label="Rythme hebdomadaire">
+          <div class="week-strip" id="weekStrip" aria-label="Rythme hebdomadaire" data-i18n-aria-label="home.preview.stripAria">
             <div class="day-pill">
-              <span class="day-name">Lun</span>
+              <span class="day-name" data-i18n="home.day.mon">Lun</span>
               <span class="day-num">30</span>
               <span class="day-dot is-on"></span>
             </div>
             <div class="day-pill">
-              <span class="day-name">Mar</span>
+              <span class="day-name" data-i18n="home.day.tue">Mar</span>
               <span class="day-num">1</span>
               <span class="day-dot is-on"></span>
             </div>
             <div class="day-pill">
-              <span class="day-name">Mer</span>
+              <span class="day-name" data-i18n="home.day.wed">Mer</span>
               <span class="day-num">2</span>
               <span class="day-dot is-on"></span>
             </div>
             <div class="day-pill is-today">
-              <span class="day-name">Jeu</span>
+              <span class="day-name" data-i18n="home.day.thu">Jeu</span>
               <span class="day-num">3</span>
               <span class="day-dot is-on"></span>
             </div>
             <div class="day-pill">
-              <span class="day-name">Ven</span>
+              <span class="day-name" data-i18n="home.day.fri">Ven</span>
               <span class="day-num">4</span>
               <span class="day-dot is-off"></span>
             </div>
             <div class="day-pill">
-              <span class="day-name">Sam</span>
+              <span class="day-name" data-i18n="home.day.sat">Sam</span>
               <span class="day-num">5</span>
               <span class="day-dot is-off"></span>
             </div>
             <div class="day-pill">
-              <span class="day-name">Dim</span>
+              <span class="day-name" data-i18n="home.day.sun">Dim</span>
               <span class="day-num">6</span>
               <span class="day-dot is-on"></span>
             </div>
@@ -107,32 +113,32 @@
                 <div class="agenda-title" id="shiftLabel">Poste matin · Équipe A</div>
                 <div class="agenda-meta" id="shiftMeta">Cycle 4 on / 2 off · Alarme 07:30</div>
               </div>
-              <span class="agenda-note">Travail</span>
+              <span class="agenda-note" data-i18n="home.agenda.workNote">Travail</span>
             </div>
             <div class="agenda-row agenda-row--active">
               <span class="agenda-time">12:30</span>
               <span class="agenda-bar agenda-bar--purple" aria-hidden="true"></span>
               <div>
-                <div class="agenda-title">Déjeuner Famille</div>
-                <div class="agenda-meta">Liste partagée · Accès restreint</div>
+                <div class="agenda-title" data-i18n="home.agenda.familyTitle">Déjeuner Famille</div>
+                <div class="agenda-meta" data-i18n="home.agenda.familyMeta">Liste partagée · Accès restreint</div>
               </div>
-              <span class="agenda-note">Aujourd'hui</span>
+              <span class="agenda-note" data-i18n="home.agenda.todayNote">Aujourd'hui</span>
             </div>
             <div class="agenda-row">
               <span class="agenda-time">18:15</span>
               <span class="agenda-bar agenda-bar--azure" aria-hidden="true"></span>
               <div>
-                <div class="agenda-title">Point Visio Équipe</div>
-                <div class="agenda-meta">Lien Teams détecté · Ouverture 1 tap</div>
+                <div class="agenda-title" data-i18n="home.agenda.videoTitle">Point Visio Équipe</div>
+                <div class="agenda-meta" data-i18n="home.agenda.videoMeta">Lien Teams détecté · Ouverture 1 tap</div>
               </div>
-              <span class="agenda-note">Visio</span>
+              <span class="agenda-note" data-i18n="home.agenda.videoNote">Visio</span>
             </div>
             <div class="agenda-row">
-              <span class="agenda-time">Journée</span>
+              <span class="agenda-time" data-i18n="home.agenda.allDay">Journée</span>
               <span class="agenda-bar agenda-bar--gold" aria-hidden="true"></span>
               <div>
-                <div class="agenda-title">Anniversaire Camille</div>
-                <div class="agenda-meta">Rappel 09:00 · Message prêt</div>
+                <div class="agenda-title" data-i18n="home.agenda.birthdayTitle">Anniversaire Camille</div>
+                <div class="agenda-meta" data-i18n="home.agenda.birthdayMeta">Rappel 09:00 · Message prêt</div>
               </div>
               <span class="agenda-note">SMS / WhatsApp</span>
             </div>
@@ -142,11 +148,11 @@
 
       <section id="features" class="features-split" aria-labelledby="features-heading">
         <div class="features-intro">
-          <h2 id="features-heading">Conçu pour le terrain, les cycles et le hors-ligne.</h2>
-          <p>
+          <h2 id="features-heading" data-i18n="home.features.heading">Conçu pour le terrain, les cycles et le hors-ligne.</h2>
+          <p data-i18n="home.features.lead">
             Chaque rendez-vous reste disponible localement sur Android et synchronisé sur le Web sans configuration complexe.
           </p>
-          <a href="privacy.html">Lire nos engagements RGPD →</a>
+          <a href="privacy.html" data-i18n="home.features.gdprLink">Lire nos engagements RGPD →</a>
         </div>
 
         <div class="features-list">
@@ -158,8 +164,8 @@
               </svg>
             </div>
             <div>
-              <h3>Vues Mois, Semaine et cycles modulaires</h3>
-              <p>Passez de la grille mensuelle à la matrice horaire Web, gérez des cycles N jours ON / M jours OFF, sautez les week-ends et excluez une date en un appui.</p>
+              <h3 data-i18n="home.features.f1.title">Vues Mois, Semaine et cycles modulaires</h3>
+              <p data-i18n="home.features.f1.body">Passez de la grille mensuelle à la matrice horaire Web, gérez des cycles N jours ON / M jours OFF, sautez les week-ends et excluez une date en un appui.</p>
             </div>
           </article>
 
@@ -172,8 +178,8 @@
               </svg>
             </div>
             <div>
-              <h3>Listes collaboratives et visibilité ciblée</h3>
-              <p>Rejoignez une liste via un code à 6 caractères et restreignez certains événements sensibles à quelques membres seulement.</p>
+              <h3 data-i18n="home.features.f2.title">Listes collaboratives et visibilité ciblée</h3>
+              <p data-i18n="home.features.f2.body">Rejoignez une liste via un code à 6 caractères et restreignez certains événements sensibles à quelques membres seulement.</p>
             </div>
           </article>
 
@@ -185,8 +191,8 @@
               </svg>
             </div>
             <div>
-              <h3>Widgets Android natifs</h3>
-              <p>Consultez votre grille mensuelle 4×4 avec pastilles couleur, l'agenda défilant ou le décompte du jour directement depuis votre écran d'accueil.</p>
+              <h3 data-i18n="home.features.f3.title">Widgets Android natifs</h3>
+              <p data-i18n="home.features.f3.body">Consultez votre grille mensuelle 4×4 avec pastilles couleur, l'agenda défilant ou le décompte du jour directement depuis votre écran d'accueil.</p>
             </div>
           </article>
 
@@ -198,8 +204,8 @@
               </svg>
             </div>
             <div>
-              <h3>Rappels exacts, ICS et anniversaires</h3>
-              <p>Recevez vos alarmes précises et notifications push, importez vos calendriers ICS et envoyez vos vœux par SMS ou WhatsApp en un geste.</p>
+              <h3 data-i18n="home.features.f4.title">Rappels exacts, ICS et anniversaires</h3>
+              <p data-i18n="home.features.f4.body">Recevez vos alarmes précises et notifications push, importez vos calendriers ICS et envoyez vos vœux par SMS ou WhatsApp en un geste.</p>
             </div>
           </article>
         </div>
@@ -207,12 +213,12 @@
     </main>
 
     <footer class="site-footer">
-      <span>© 2026 Vonyx. Tous droits réservés.</span>
+      <span data-i18n="footer.rights">© 2026 Vonyx. Tous droits réservés.</span>
       <div class="footer-links">
         <a href="https://vonyx.sysyy.fr" target="_blank" rel="noopener noreferrer">Vonyx Web</a>
         <a href="https://play.google.com/store/apps/details?id=com.sysyy.vonyx" target="_blank" rel="noopener noreferrer">Google Play</a>
-        <a href="privacy.html">Politique de Confidentialité</a>
-        <a href="delete-account.html">Suppression de compte</a>
+        <a href="privacy.html" data-i18n="footer.privacy">Politique de Confidentialité</a>
+        <a href="delete-account.html" data-i18n="footer.delete">Suppression de compte</a>
         <a href="mailto:support@vonyx.app">support@vonyx.app</a>
       </div>
     </footer>
@@ -221,26 +227,39 @@
   <script>
     (function () {
       var patterns = {
-        '4-2': { dots: [1, 1, 1, 1, 0, 0, 1], label: 'Poste matin · Équipe A', meta: 'Cycle 4 on / 2 off · Alarme 07:30' },
-        '3-3': { dots: [1, 1, 1, 0, 0, 0, 1], label: 'Rotation 12h · Équipe A', meta: 'Cycle 3 on / 3 off · Alarme 07:30' },
-        'week': { dots: [1, 1, 1, 1, 1, 0, 0], label: 'Semaine bureau · Projet', meta: 'Lundi à vendredi · Alarme 08:30' }
+        '4-2': { dots: [1, 1, 1, 1, 0, 0, 1], labelKey: 'home.cycle.4-2.label', metaKey: 'home.cycle.4-2.meta' },
+        '3-3': { dots: [1, 1, 1, 0, 0, 0, 1], labelKey: 'home.cycle.3-3.label', metaKey: 'home.cycle.3-3.meta' },
+        'week': { dots: [1, 1, 1, 1, 1, 0, 0], labelKey: 'home.cycle.week.label', metaKey: 'home.cycle.week.meta' }
       };
+      var activeCycle = '4-2';
       var buttons = document.querySelectorAll('.cycle-btn');
       var dots = document.querySelectorAll('#weekStrip .day-dot');
       var shiftLabel = document.getElementById('shiftLabel');
       var shiftMeta = document.getElementById('shiftMeta');
 
+      function renderCycle(cycleId) {
+        var cfg = patterns[cycleId];
+        if (!cfg) return;
+        activeCycle = cycleId;
+        var t = window.VonyxI18n && window.VonyxI18n.t;
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.cycle === cycleId)); });
+        dots.forEach(function (dot, i) {
+          dot.className = 'day-dot ' + (cfg.dots[i] ? 'is-on' : 'is-off');
+        });
+        if (t) {
+          shiftLabel.textContent = t(cfg.labelKey);
+          shiftMeta.textContent = t(cfg.metaKey);
+        }
+      }
+
       buttons.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var cfg = patterns[btn.dataset.cycle];
-          if (!cfg) return;
-          buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-          dots.forEach(function (dot, i) {
-            dot.className = 'day-dot ' + (cfg.dots[i] ? 'is-on' : 'is-off');
-          });
-          shiftLabel.textContent = cfg.label;
-          shiftMeta.textContent = cfg.meta;
+          renderCycle(btn.dataset.cycle);
         });
+      });
+
+      document.addEventListener('vonyx:langchange', function () {
+        renderCycle(activeCycle);
       });
     })();
   </script>

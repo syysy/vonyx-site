@@ -167,6 +167,25 @@ a:hover {
   border-color: var(--purple);
 }
 
+.lang-toggle {
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lang-toggle .lang-opt {
+  color: var(--ink-muted);
+  transition: color 0.15s ease;
+}
+
+.lang-toggle .lang-opt.is-active {
+  color: var(--purple);
+  font-weight: 700;
+}
+
+.lang-toggle .lang-sep {
+  color: var(--hairline-strong);
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
