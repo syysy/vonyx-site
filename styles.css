@@ -1,14 +1,12 @@
 :root {
   --bg: #F3EEE3;
   --surface: #FAF7F0;
-  --surface-hover: #FFFFFF;
   --surface-sunken: #EAE3D2;
   --input-bg: #FFFFFF;
   --ink: #111111;
   --ink-secondary: #3A3733;
   --ink-muted: #5C574F;
   --purple: #6D00FF;
-  --purple-hover: #5800CC;
   --purple-dot: #6D00FF;
   --purple-wash: rgba(109, 0, 255, 0.09);
   --cta-bg: #6D00FF;
@@ -30,14 +28,12 @@
   color-scheme: dark;
   --bg: #0A0A0C;
   --surface: #131318;
-  --surface-hover: #1A1A22;
   --surface-sunken: #1D1D26;
   --input-bg: #0F0F14;
   --ink: #F3EEE3;
   --ink-secondary: #D4CFC5;
   --ink-muted: #9E988E;
   --purple: #B57BFF;
-  --purple-hover: #C084FC;
   --purple-dot: #A855F7;
   --purple-wash: rgba(168, 85, 247, 0.14);
   --cta-bg: #F3EEE3;
@@ -602,6 +598,15 @@ a:hover {
   margin-top: 0;
 }
 
+.doc-section--last {
+  margin-bottom: 0;
+}
+
+.doc-note {
+  margin-bottom: 0;
+  font-size: 0.9rem;
+}
+
 /* Form & Steps */
 .app-steps {
   display: flex;
@@ -729,6 +734,11 @@ input[type="password"]:focus {
   font-size: 0.94rem;
   border-radius: 10px;
   border: 1px solid transparent;
+}
+
+.status-box.status-success,
+.status-box.status-error {
+  display: block;
 }
 
 .status-success {

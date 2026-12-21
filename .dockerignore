@@ -1,0 +1,8 @@
+.git/
+.gitignore
+graphify-out/
+.graphify_*
+AGENTS.md
+Dockerfile
+scripts/
+*.md

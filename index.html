@@ -11,8 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="i18n.js"></script>
   <script src="theme.js"></script>
+  <script src="i18n.js" defer></script>
+  <script src="index-hero.js" defer></script>
 </head>
 <body>
   <div class="page-shell">
@@ -37,7 +38,7 @@
     <main>
       <section class="hero">
         <div>
-          <h1 data-i18n-html="home.hero.titleHtml">Votre planning, <span class="hero-accent">calé sur vos vrais rythmes.</span></h1>
+          <h1><span data-i18n="home.hero.titlePrefix">Votre planning,</span> <span class="hero-accent" data-i18n="home.hero.titleAccent">calé sur vos vrais rythmes.</span></h1>
           <p class="hero-lead" data-i18n="home.hero.lead">
             Un calendrier pensé pour les horaires décalés, les listes partagées et les rappels fiables — synchronisé en temps réel et utilisable hors-ligne.
           </p>
@@ -223,45 +224,5 @@
       </div>
     </footer>
   </div>
-
-  <script>
-    (function () {
-      var patterns = {
-        '4-2': { dots: [1, 1, 1, 1, 0, 0, 1], labelKey: 'home.cycle.4-2.label', metaKey: 'home.cycle.4-2.meta' },
-        '3-3': { dots: [1, 1, 1, 0, 0, 0, 1], labelKey: 'home.cycle.3-3.label', metaKey: 'home.cycle.3-3.meta' },
-        'week': { dots: [1, 1, 1, 1, 1, 0, 0], labelKey: 'home.cycle.week.label', metaKey: 'home.cycle.week.meta' }
-      };
-      var activeCycle = '4-2';
-      var buttons = document.querySelectorAll('.cycle-btn');
-      var dots = document.querySelectorAll('#weekStrip .day-dot');
-      var shiftLabel = document.getElementById('shiftLabel');
-      var shiftMeta = document.getElementById('shiftMeta');
-
-      function renderCycle(cycleId) {
-        var cfg = patterns[cycleId];
-        if (!cfg) return;
-        activeCycle = cycleId;
-        var t = window.VonyxI18n && window.VonyxI18n.t;
-        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.cycle === cycleId)); });
-        dots.forEach(function (dot, i) {
-          dot.className = 'day-dot ' + (cfg.dots[i] ? 'is-on' : 'is-off');
-        });
-        if (t) {
-          shiftLabel.textContent = t(cfg.labelKey);
-          shiftMeta.textContent = t(cfg.metaKey);
-        }
-      }
-
-      buttons.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          renderCycle(btn.dataset.cycle);
-        });
-      });
-
-      document.addEventListener('vonyx:langchange', function () {
-        renderCycle(activeCycle);
-      });
-    })();
-  </script>
 </body>
 </html>

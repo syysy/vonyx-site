@@ -11,8 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script src="i18n.js"></script>
   <script src="theme.js"></script>
+  <script src="i18n.js" defer></script>
+  <script src="delete-account.js" defer></script>
 </head>
 <body>
   <div class="page-shell page-shell--narrow">
@@ -43,12 +44,13 @@
         <h2 data-i18n="delete.s1.title">Quelles sont les données supprimées ?</h2>
         <p data-i18n="delete.s1.intro">La confirmation de la suppression entraîne la destruction définitive et irréversible de :</p>
         <ul>
-          <li data-i18n-html="delete.s1.li1Html"><strong>Profil &amp; Identifiants :</strong> Votre nom, prénom, photo et adresse e-mail associés au compte.</li>
-          <li data-i18n-html="delete.s1.li2Html"><strong>Calendrier &amp; Événements :</strong> Tous les événements, rappels, récurrences et notes personnels créés.</li>
-          <li data-i18n-html="delete.s1.li3Html"><strong>Listes collaboratives :</strong> Votre adhésion aux listes partagées ainsi que les listes dont vous êtes propriétaire.</li>
-          <li data-i18n-html="delete.s1.li4Html"><strong>Notifications :</strong> Vos jetons d'appareil Firebase Cloud Messaging (FCM) permettant de recevoir des rappels.</li>
+          <li><strong data-i18n="delete.s1.li1Label">Profil &amp; Identifiants :</strong> <span data-i18n="delete.s1.li1Body">Votre nom, prénom, photo et adresse e-mail associés au compte.</span></li>
+          <li><strong data-i18n="delete.s1.li2Label">Calendrier &amp; Événements :</strong> <span data-i18n="delete.s1.li2Body">Tous les événements, rappels, récurrences et notes personnels créés.</span></li>
+          <li><strong data-i18n="delete.s1.li3Label">Listes collaboratives :</strong> <span data-i18n="delete.s1.li3Body">Votre adhésion aux listes partagées ainsi que les listes dont vous êtes propriétaire.</span></li>
+          <li><strong data-i18n="delete.s1.li4Label">Notifications :</strong> <span data-i18n="delete.s1.li4Body">Vos jetons d'appareil Firebase Cloud Messaging (FCM) permettant de recevoir des rappels.</span></li>
+          <li><strong data-i18n="delete.s1.li5Label">Jetons d'accès personnels (PAT) :</strong> <span data-i18n="delete.s1.li5Body">Tous vos jetons d'accès API externes (/v1/external/*) sont immédiatement révoqués et supprimés.</span></li>
         </ul>
-        <p style="margin-bottom: 0; font-size: 0.9rem;" data-i18n-html="delete.s1.noteHtml"><em>Note : Aucune de ces données n'est conservée à des fins statistiques ou commerciales après la suppression.</em></p>
+        <p class="doc-note"><em data-i18n="delete.s1.note">Note : Aucune de ces données n'est conservée à des fins statistiques ou commerciales après la suppression.</em></p>
       </section>
 
       <section class="doc-section">
@@ -57,19 +59,19 @@
         <div class="app-steps">
           <div class="step-item">
             <div class="step-number">1</div>
-            <div data-i18n-html="delete.s2.step1Html">Ouvrez l'application <strong>Vonyx</strong> sur votre téléphone.</div>
+            <div><span data-i18n="delete.s2.step1Prefix">Ouvrez l'application</span> <strong>Vonyx</strong> <span data-i18n="delete.s2.step1Suffix">sur votre téléphone.</span></div>
           </div>
           <div class="step-item">
             <div class="step-number">2</div>
-            <div data-i18n-html="delete.s2.step2Html">Accédez à l'onglet <strong>Préférences</strong> (icône engrenage).</div>
+            <div><span data-i18n="delete.s2.step2Prefix">Accédez à l'onglet</span> <strong data-i18n="delete.s2.step2Label">Préférences</strong> <span data-i18n="delete.s2.step2Suffix">(icône engrenage).</span></div>
           </div>
           <div class="step-item">
             <div class="step-number">3</div>
-            <div data-i18n-html="delete.s2.step3Html">Faites défiler jusqu'à la section rouge <strong>Zone de danger</strong> et touchez <strong>Supprimer mon compte</strong>.</div>
+            <div><span data-i18n="delete.s2.step3Prefix">Faites défiler vers le bas et touchez</span> <strong data-i18n="delete.s2.step3Label">Supprimer mon compte</strong>.</div>
           </div>
           <div class="step-item">
             <div class="step-number">4</div>
-            <div data-i18n-html="delete.s2.step4Html">Confirmez l'opération dans la boîte de dialogue. Votre session et vos données sont immédiatement purgées.</div>
+            <div data-i18n="delete.s2.step4">Confirmez l'opération dans la boîte de dialogue. Votre session et vos données sont immédiatement purgées.</div>
           </div>
         </div>
       </section>
@@ -81,13 +83,13 @@
         <form id="deleteForm">
           <div class="form-group">
             <label for="email" data-i18n="delete.form.emailLabel">Votre adresse e-mail de compte Vonyx *</label>
-            <input type="email" id="email" required placeholder="nom@exemple.com" data-i18n-placeholder="delete.form.emailPlaceholder">
+            <input type="email" id="email" maxlength="255" required placeholder="nom@exemple.com" data-i18n-placeholder="delete.form.emailPlaceholder">
           </div>
 
           <div class="form-group">
             <label for="password" data-i18n="delete.form.passwordLabel">Mot de passe (comptes créés par e-mail / mot de passe) *</label>
-            <input type="password" id="password" required placeholder="Votre mot de passe Vonyx" data-i18n-placeholder="delete.form.passwordPlaceholder">
-            <span class="field-hint" data-i18n-html="delete.form.googleHintHtml">Pour les comptes connectés via <strong>Google Sign-In</strong>, connectez-vous simplement sur <a href="https://vonyx.sysyy.fr"><strong>Vonyx Web</strong></a> (Préférences &gt; Supprimer mon compte) ou écrivez à <a href="mailto:support@vonyx.app"><strong>support@vonyx.app</strong></a> pour une suppression vérifiée.</span>
+            <input type="password" id="password" maxlength="128" required placeholder="Votre mot de passe Vonyx" data-i18n-placeholder="delete.form.passwordPlaceholder">
+            <span class="field-hint"><span data-i18n="delete.form.googleHint1">Pour les comptes connectés via</span> <strong>Google Sign-In</strong><span data-i18n="delete.form.googleHint2">, connectez-vous simplement sur</span> <a href="https://vonyx.sysyy.fr" target="_blank" rel="noopener noreferrer"><strong>Vonyx Web</strong></a> <span data-i18n="delete.form.googleHint3">(Préférences &gt; Supprimer mon compte) ou écrivez à</span> <a href="mailto:support@vonyx.app"><strong>support@vonyx.app</strong></a> <span data-i18n="delete.form.googleHint4">pour une suppression vérifiée.</span></span>
           </div>
 
           <div class="checkbox-group">
@@ -107,18 +109,18 @@
         <h2 data-i18n="delete.s4.title">Suppression partielle de données (sans supprimer votre compte)</h2>
         <p data-i18n="delete.s4.intro">Vous pouvez à tout moment demander ou effectuer la suppression d'une partie de vos données personnelles sans supprimer votre compte utilisateur Vonyx :</p>
         <ul>
-          <li data-i18n-html="delete.s4.li1Html"><strong>Suppression d'événements :</strong> Dans l'application, touchez un événement dans votre calendrier puis appuyez sur l'icône de suppression pour le détruire définitivement du serveur et de votre appareil.</li>
-          <li data-i18n-html="delete.s4.li2Html"><strong>Suppression de listes partagées :</strong> Dans l'onglet "Mes Listes", vous pouvez supprimer une liste que vous possédez ou vous retirer d'une liste partagée à tout moment.</li>
-          <li data-i18n-html="delete.s4.li3Html"><strong>Désactivation des rappels :</strong> Dans l'onglet Préférences &gt; Notifications, vous pouvez révoquer vos autorisations de rappels et purger les jetons d'appareil.</li>
-          <li data-i18n-html="delete.s4.li4Html"><strong>Demande spécifique par e-mail :</strong> Pour toute purge sélective d'historique, écrivez à <a href="mailto:support@vonyx.app?subject=Demande%20de%20suppression%20partielle%20de%20donn%C3%A9es"><strong>support@vonyx.app</strong></a> en précisant votre e-mail et les éléments à effacer.</li>
+          <li><strong data-i18n="delete.s4.li1Label">Suppression d'événements :</strong> <span data-i18n="delete.s4.li1Body">Dans l'application, touchez un événement dans votre calendrier puis appuyez sur l'icône de suppression pour le détruire définitivement du serveur et de votre appareil.</span></li>
+          <li><strong data-i18n="delete.s4.li2Label">Suppression de listes partagées :</strong> <span data-i18n="delete.s4.li2Body">Dans l'onglet « Mes Listes », vous pouvez supprimer une liste que vous possédez ou vous retirer d'une liste partagée à tout moment.</span></li>
+          <li><strong data-i18n="delete.s4.li3Label">Désactivation des rappels et jetons d'appareil :</strong> <span data-i18n="delete.s4.li3Body">Dans Préférences &gt; Notifications, vous pouvez désactiver vos rappels. La déconnexion de votre compte depuis l'application purge automatiquement le jeton de notification push (FCM) de cet appareil.</span></li>
+          <li><strong data-i18n="delete.s4.li4Label">Demande spécifique par e-mail :</strong> <span data-i18n="delete.s4.li4Before">Pour toute purge sélective d'historique, écrivez à</span> <a href="mailto:support@vonyx.app?subject=Demande%20de%20suppression%20partielle%20de%20donn%C3%A9es" data-i18n-href="delete.s4.li4Mailto"><strong>support@vonyx.app</strong></a> <span data-i18n="delete.s4.li4After">en précisant votre e-mail et les éléments à effacer.</span></li>
         </ul>
       </section>
 
-      <section class="doc-section" style="margin-bottom: 0;">
+      <section class="doc-section doc-section--last">
         <h2 data-i18n="delete.s5.title">Contact Support &amp; DPO</h2>
         <p data-i18n="delete.s5.intro">Vous pouvez également adresser toute demande relative à vos données personnelles à notre équipe à l'adresse ci-dessous :</p>
-        <p><a href="mailto:support@vonyx.app?subject=Demande%20relative%20aux%20donn%C3%A9es%20personnelles%20Vonyx"><strong>support@vonyx.app</strong></a></p>
-        <p style="margin-bottom: 0; font-size: 0.9rem;" data-i18n="delete.s5.delay">Délai de traitement maximal : 48 heures ouvrées.</p>
+        <p><a href="mailto:support@vonyx.app?subject=Demande%20relative%20aux%20donn%C3%A9es%20personnelles%20Vonyx" data-i18n-href="delete.s5.mailto"><strong>support@vonyx.app</strong></a></p>
+        <p class="doc-note" data-i18n="delete.s5.delay">Délai de traitement maximal : 48 heures ouvrées.</p>
       </section>
     </main>
 
@@ -131,62 +133,5 @@
       </div>
     </footer>
   </div>
-
-  <script>
-    const form = document.getElementById('deleteForm');
-    const submitBtn = document.getElementById('submitBtn');
-    const statusBox = document.getElementById('statusBox');
-
-    function t(key) {
-      return window.VonyxI18n ? window.VonyxI18n.t(key) : key;
-    }
-
-    function showStatus(isSuccess, label, message) {
-      statusBox.style.display = 'block';
-      statusBox.className = isSuccess ? 'status-box status-success' : 'status-box status-error';
-      statusBox.replaceChildren();
-      const strong = document.createElement('strong');
-      strong.textContent = label + ' ';
-      statusBox.appendChild(strong);
-      statusBox.appendChild(document.createTextNode(message));
-    }
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = document.getElementById('email').value.trim();
-      const password = document.getElementById('password').value;
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = t('delete.form.submitting');
-      statusBox.style.display = 'none';
-
-      try {
-        const response = await fetch('https://api.vonyx.sysyy.fr/auth/delete-account', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            email: email,
-            password: password ? password : undefined,
-          }),
-        });
-
-        const data = await response.json();
-
-        if (response.ok && data.success) {
-          showStatus(true, t('delete.status.successLabel'), data.message || t('delete.status.successDefault'));
-          form.reset();
-        } else {
-          showStatus(false, t('delete.status.errorLabel'), data.message || data.error || t('delete.status.errorDefault'));
-        }
-      } catch (err) {
-        showStatus(false, t('delete.status.networkLabel'), t('delete.status.networkMessage'));
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = t('delete.form.submit');
-      }
-    });
-  </script>
 </body>
 </html>
