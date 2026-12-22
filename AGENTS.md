@@ -3,7 +3,6 @@
 > **Workspace Overview**: [../llms.txt](../llms.txt) | **Charter**: [../.ia/00_CORE/RULES.md](../.ia/00_CORE/RULES.md)
 
 ## Scope & Build
-- **Preflight**: Ensure `graphify-out/graph.json` exists (`[ -f graphify-out/graph.json ] || (cd .. && bash vonyx-ai/scripts/setup-graphify.sh)`).
 - Static marketing & compliance site (`index.html`, `privacy.html`, `delete-account.html`, `styles.css`, `theme.js`, `i18n.js`, `Dockerfile`).
 - Deployed via Nginx (`Dockerfile`); verify links, FR/EN toggle (`i18n.js`), and CSP/assets locally before pushing.
 
