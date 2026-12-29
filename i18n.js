@@ -383,7 +383,9 @@
       var params = new URLSearchParams(window.location.search);
       var fromQuery = normalizeLang(params.get('lang'));
       if (fromQuery) {
-        localStorage.setItem(STORAGE_KEY, fromQuery);
+        try {
+          localStorage.setItem(STORAGE_KEY, fromQuery);
+        } catch (_) {}
         return fromQuery;
       }
     } catch (_) {}
@@ -451,8 +453,6 @@
       if (frSpan && enSpan) {
         frSpan.classList.toggle('is-active', safeLang === 'fr');
         enSpan.classList.toggle('is-active', safeLang === 'en');
-      } else {
-        toggleBtn.textContent = safeLang === 'fr' ? 'EN' : 'FR';
       }
     }
 
@@ -461,12 +461,6 @@
 
   window.VonyxI18n = {
     t: translate,
-    getLang: function () {
-      return root.lang === 'en' ? 'en' : 'fr';
-    },
-    setLang: function (lang) {
-      applyLanguage(lang, true);
-    },
   };
 
   var initialLang = getInitialLang();
